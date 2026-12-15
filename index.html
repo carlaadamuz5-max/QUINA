@@ -1,29 +1,8 @@
+
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-     <style>
-        #reiniciar {
-    display: block;
-    margin: 20px auto;
-}
-        .marcado {
-    background-color: #2878D0;
-    color: white;
-    border-color: #2878D0;
-}
-   #NOVA PARTIDA button {
-    background-color: rgb(255, 255, 255);
-    border: 1px solid #2952e9;
-    border-radius: 8px;
-    padding: 8px;
-    font-size: 25px;
-    cursor: pointer;
-}
-          #numeros button {
-    font-size: 30px;
-    padding: 18px;
-     font-weight: bold;
-}
+    <style>
         body {
             background-color: #ffffff;
         }
@@ -31,44 +10,76 @@
         h1 {
             color: rgb(64, 136, 187);
             text-align: center;
+            font-size: 36px;
         }
+
         #numeros {
-    display: grid;
-    grid-template-columns: repeat(10, 1fr);
-    gap: 10px;
-    max-width: 900px;
-    margin: 30px auto;
-}
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 10px;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        #numeros button {
+            font-size: 30px;
+            padding: 18px;
+            font-weight: bold;
+            background-color: white;
+            border: 1px solid #2952e9;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #reiniciar {
+            display: block;
+            margin: 20px auto;
+            font-size: 20px;
+            padding: 10px 20px;
+            background-color: white;
+            border: 1px solid #2952e9;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .marcado {
+            background-color: #2878D0 !important;
+            color: white;
+            border-color: #2878D0;
+        }
     </style>
+
     <meta charset="UTF-8">
     <title>Quina</title>
 </head>
+
 <body>
     <h1>QUINA</h1>
-     font-size: 25px;
 
-<div id="numeros"></div>
-<button id="reiniciar">NOVA PARTIDA</button>
-<script>
-const espacio = document.getElementById("numeros");
+    <div id="numeros"></div>
 
-for (let i = 1; i <= 90; i++) {
-    const boton = document.createElement("button");
+    <button id="reiniciar">NOVA PARTIDA</button>
 
-    boton.textContent = i;
+    <script>
+        const espacio = document.getElementById("numeros");
 
-    boton.addEventListener("click", function() {
-        boton.classList.toggle("marcado");
-    });
+        for (let i = 1; i <= 90; i++) {
+            const boton = document.createElement("button");
 
-    espacio.appendChild(boton);
-}
+            boton.textContent = i;
 
-document.getElementById("reiniciar").addEventListener("click", function() {
-    document.querySelectorAll(".marcado").forEach(function(boton) {
-        boton.classList.remove("marcado");
-    });
-});
-</script>
+            boton.addEventListener("click", function() {
+                boton.classList.toggle("marcado");
+            });
+
+            espacio.appendChild(boton);
+        }
+
+        document.getElementById("reiniciar").addEventListener("click", function() {
+            document.querySelectorAll(".marcado").forEach(function(boton) {
+                boton.classList.remove("marcado");
+            });
+        });
+    </script>
 </body>
 </html>
